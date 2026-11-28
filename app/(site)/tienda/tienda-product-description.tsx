@@ -2,12 +2,11 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import {
-  descriptionHasMoreContent,
-  sanitizeProductDescriptionHtml,
-} from "@/lib/web-store/description";
+import { sanitizeProductDescriptionHtml } from "@/lib/web-store/description";
 
-/** ~2–3 frases a 14px / line-height 1.6 */
+/** Descripciones hasta esta altura se muestran enteras; las más largas se pliegan con «Ver más». */
+const SHOW_FULL_MAX_PX = 180;
+/** ~4 líneas a 14px / line-height 1.6 */
 const COLLAPSED_MAX_PX = 110;
 
 type Props = {
@@ -23,11 +22,6 @@ export function TiendaProductDescription({ html }: Props) {
     () => sanitizeProductDescriptionHtml(html),
     [html],
   );
-  const likelyMore = useMemo(
-    () => descriptionHasMoreContent(fullHtml),
-    [fullHtml],
-  );
-
   useEffect(() => {
     setExpanded(false);
   }, [fullHtml]);
@@ -38,17 +32,28 @@ export function TiendaProductDescription({ html }: Props) {
       setHeights({ collapsed: 0, full: 0 });
       return;
     }
-    const full = el.scrollHeight;
-    const collapsed = Math.min(full, COLLAPSED_MAX_PX);
-    setHeights({ collapsed, full });
+    /* Se mide de nuevo al cambiar el ancho (la hoja del móvil abre animada y la primera medida no vale). */
+    const measure = () => {
+      const full = el.scrollHeight;
+      const collapsed = full <= SHOW_FULL_MAX_PX ? full : COLLAPSED_MAX_PX;
+      setHeights((prev) =>
+        prev.full === full && prev.collapsed === collapsed ? prev : { collapsed, full },
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, [fullHtml]);
 
   if (!fullHtml) return null;
 
-  const canExpand = likelyMore && heights.full > heights.collapsed + 4;
-  const maxHeight = expanded
-    ? Math.max(heights.full, heights.collapsed) + 8
-    : heights.collapsed || COLLAPSED_MAX_PX;
+  const canExpand = heights.full > heights.collapsed + 4;
+  const maxHeight = !canExpand
+    ? 0
+    : expanded
+      ? heights.full + 8
+      : heights.collapsed;
 
   return (
     <div className="tienda-sheet__desc">

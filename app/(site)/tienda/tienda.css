@@ -85,6 +85,11 @@
   padding-inline: var(--tienda-pad-x);
 }
 
+/* Carrito / checkout / pedido en escritorio: aire antes del footer (en móvil se ajusta abajo). */
+.tienda-page--compact {
+  padding-bottom: clamp(72px, 8vw, 120px);
+}
+
 .tienda-page__inner > .tienda-nav-links,
 .tienda-category {
   width: 100%;
