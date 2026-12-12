@@ -705,10 +705,10 @@ export function CareAssist() {
             </svg>
           ) : (
             <svg
-              className="care-assist-fab-icon"
+              className="care-assist-fab-icon care-assist-fab-icon--bubble"
               viewBox="0 0 32 32"
-              width="34"
-              height="34"
+              width="44"
+              height="44"
               aria-hidden={true}
             >
               {/* Bocadillo macizo con destellos: orientación IA (no es WhatsApp). */}
