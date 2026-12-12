@@ -22,6 +22,7 @@ import {
   type CareAssistMessage,
   type CareAssistOpenDetail,
 } from "@/lib/care-assist";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 import "./care-assist.css";
 
@@ -56,6 +57,19 @@ const WELCOME: UiMessage = {
     "Cuéntame qué necesita tu perro y te oriento hacia el cuidado que mejor encaja. Sin prisas.",
 };
 
+const WA_NUDGE_KEY = "mv-wa-nudge-dismissed";
+
+function WhatsAppGlyph() {
+  return (
+    <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden={true}>
+      <path
+        fill="currentColor"
+        d="M16.01 3.2c-7.06 0-12.79 5.72-12.79 12.78 0 2.25.59 4.45 1.7 6.39L3 29l6.83-1.78a12.74 12.74 0 0 0 6.18 1.58h.01c7.05 0 12.78-5.72 12.78-12.78S23.07 3.2 16.01 3.2Zm0 23.44h-.01a10.6 10.6 0 0 1-5.4-1.48l-.38-.23-4.06 1.06 1.08-3.96-.25-.4a10.6 10.6 0 0 1-1.64-5.6c0-5.87 4.78-10.64 10.66-10.64 2.84 0 5.52 1.1 7.53 3.11a10.56 10.56 0 0 1 3.11 7.53c0 5.88-4.78 10.64-10.64 10.64Zm5.83-7.97c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.2.32-.79 1.04-.97 1.25-.18.21-.36.24-.68.08-.32-.16-1.33-.49-2.53-1.56-.93-.83-1.56-1.86-1.75-2.18-.18-.32-.02-.5.14-.66.14-.14.32-.36.47-.54.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.86.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.83.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"
+      />
+    </svg>
+  );
+}
+
 function newId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -75,6 +89,7 @@ export function CareAssist() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [messages, setMessages] = useState<UiMessage[]>([WELCOME]);
+  const [nudge, setNudge] = useState(false);
   const pendingPromptRef = useRef<string | null>(null);
   const pendingOrderTrackRef = useRef(false);
   const sendMessageRef = useRef<(text: string) => Promise<void>>(
@@ -602,6 +617,27 @@ export function CareAssist() {
 
   sendMessageRef.current = sendMessage;
 
+  /** Globito «¿Reservamos por WhatsApp?» una vez por sesión, fuera de checkout. */
+  useEffect(() => {
+    if (pathname.startsWith("/tienda/checkout")) return;
+    try {
+      if (window.sessionStorage.getItem(WA_NUDGE_KEY)) return;
+    } catch {
+      return;
+    }
+    const t = window.setTimeout(() => setNudge(true), 6000);
+    return () => window.clearTimeout(t);
+  }, [pathname]);
+
+  const dismissNudge = useCallback(() => {
+    setNudge(false);
+    try {
+      window.sessionStorage.setItem(WA_NUDGE_KEY, "1");
+    } catch {
+      /* sin storage: solo se oculta */
+    }
+  }, []);
+
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
     void sendMessage(input);
@@ -610,6 +646,30 @@ export function CareAssist() {
   return (
     <>
       <div className="care-assist-dock">
+        {nudge && !open ? (
+          <div className="care-assist-nudge" role="status">
+            <a
+              href={whatsappUrl()}
+              className="care-assist-nudge-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={dismissNudge}
+            >
+              <span className="care-assist-nudge-icon" aria-hidden={true}>
+                <WhatsAppGlyph />
+              </span>
+              ¿Reservamos por WhatsApp? 🐾
+            </a>
+            <button
+              type="button"
+              className="care-assist-nudge-close"
+              aria-label="Cerrar aviso"
+              onClick={dismissNudge}
+            >
+              ×
+            </button>
+          </div>
+        ) : null}
         <button
           type="button"
           className={`care-assist-fab${open ? " is-open" : ""}`}
@@ -618,7 +678,10 @@ export function CareAssist() {
           aria-label={
             open ? "Cerrar orientación" : "Abrir orientación de cuidado"
           }
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            if (nudge) dismissNudge();
+            setOpen((v) => !v);
+          }}
         >
           {open ? (
             <svg
@@ -641,12 +704,16 @@ export function CareAssist() {
               viewBox="0 0 32 32"
               width="24"
               height="24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               aria-hidden={true}
             >
-              <path
-                fill="currentColor"
-                d="M16.01 3.2c-7.06 0-12.79 5.72-12.79 12.78 0 2.25.59 4.45 1.7 6.39L3 29l6.83-1.78a12.74 12.74 0 0 0 6.18 1.58h.01c7.05 0 12.78-5.72 12.78-12.78S23.07 3.2 16.01 3.2Zm0 23.44h-.01a10.6 10.6 0 0 1-5.4-1.48l-.38-.23-4.06 1.06 1.08-3.96-.25-.4a10.6 10.6 0 0 1-1.64-5.6c0-5.87 4.78-10.64 10.66-10.64 2.84 0 5.52 1.1 7.53 3.11a10.56 10.56 0 0 1 3.11 7.53c0 5.88-4.78 10.64-10.64 10.64Zm5.83-7.97c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.2.32-.79 1.04-.97 1.25-.18.21-.36.24-.68.08-.32-.16-1.33-.49-2.53-1.56-.93-.83-1.56-1.86-1.75-2.18-.18-.32-.02-.5.14-.66.14-.14.32-.36.47-.54.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.86.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.83.76.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"
-              />
+              {/* Bocadillo con destello: orientación IA (no es WhatsApp). */}
+              <path d="M6 9.5A4.5 4.5 0 0 1 10.5 5h11A4.5 4.5 0 0 1 26 9.5v7a4.5 4.5 0 0 1-4.5 4.5H14l-5.5 5v-5.2A4.5 4.5 0 0 1 6 16.5Z" />
+              <path d="M16 8.6l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z" fill="currentColor" stroke="none" />
             </svg>
           )}
         </button>
@@ -706,6 +773,25 @@ export function CareAssist() {
           </button>
         </header>
 
+        <a
+          href={whatsappUrl()}
+          className="care-assist-wa-card"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setOpen(false)}
+        >
+          <span className="care-assist-wa-card-icon" aria-hidden={true}>
+            <WhatsAppGlyph />
+          </span>
+          <span className="care-assist-wa-card-copy">
+            <strong>Reserva por WhatsApp</strong>
+            <span>
+              Xena, nuestra asistente, te busca hueco y te manda el enlace
+              de la señal al momento. A cualquier hora.
+            </span>
+          </span>
+        </a>
+
         <div ref={listRef} className="care-assist-messages">
           {messages.map((message) => (
             <div
@@ -761,6 +847,17 @@ export function CareAssist() {
                       Reservar cita
                     </button>
                   ) : null}
+                  {message.suggestBooking ? (
+                    <a
+                      href={whatsappUrl()}
+                      className="care-assist-action care-assist-action--wa"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpen(false)}
+                    >
+                      Reservar por WhatsApp
+                    </a>
+                  ) : null}
                 </div>
               )}
             </div>
@@ -805,14 +902,14 @@ export function CareAssist() {
                 </button>
               ))}
               <a
-                href="https://wa.me/34644577798"
+                href={whatsappUrl()}
                 className="care-assist-chip care-assist-chip--wa"
                 role="listitem"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
               >
-                Hablar por WhatsApp
+                Reservar por WhatsApp
               </a>
             </div>
           </div>
@@ -824,13 +921,13 @@ export function CareAssist() {
             </p>
             <div className="care-assist-chips">
               <a
-                href="https://wa.me/34644577798"
+                href={whatsappUrl()}
                 className="care-assist-chip care-assist-chip--wa"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
               >
-                Hablar por WhatsApp
+                Reservar por WhatsApp
               </a>
             </div>
           </div>

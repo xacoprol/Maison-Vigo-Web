@@ -54,6 +54,8 @@ export const siteConfig = {
   phones: {
     landline: "+34986233321",
     mobile: "+34644577798",
+    /** WhatsApp Business: contesta Xena (asistente de reservas). */
+    whatsapp: "+34986233321",
   },
   priceRange: "€€",
 } as const;

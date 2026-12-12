@@ -598,3 +598,129 @@ body.reserva-open .care-assist-dock {
     animation: none;
   }
 }
+
+/* WhatsApp con Xena: globito junto a la burbuja, tarjeta en el panel y acción. */
+.care-assist-nudge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 4px 4px 4px 0;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 122, 0.45);
+  background: rgba(14, 12, 10, 0.94);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  animation: care-assist-nudge-in 0.45s ease both;
+}
+
+@keyframes care-assist-nudge-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.care-assist-nudge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px 6px 14px;
+  color: #f4ede3;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.care-assist-nudge-link:hover {
+  color: var(--gold-lt);
+}
+
+.care-assist-nudge-icon {
+  display: inline-grid;
+  color: var(--gold-lt);
+}
+
+.care-assist-nudge-close {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(244, 237, 227, 0.6);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.care-assist-nudge-close:hover {
+  color: #fff;
+}
+
+.care-assist-wa-card {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 18px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 122, 0.45);
+  background: rgba(212, 175, 122, 0.08);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.care-assist-wa-card:hover {
+  border-color: var(--gold-lt);
+  background: rgba(212, 175, 122, 0.14);
+}
+
+.care-assist-wa-card-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #fff;
+}
+
+.care-assist-wa-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+.care-assist-wa-card-copy strong {
+  color: var(--gold-lt);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+a.care-assist-action--wa {
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .care-assist-wa-card {
+    margin: 10px 16px 0;
+    padding: 10px 12px;
+  }
+
+  .care-assist-nudge-link {
+    font-size: 12px;
+  }
+}
