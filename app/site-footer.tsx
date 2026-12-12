@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
+import { whatsappUrl } from "@/lib/whatsapp";
+
 import {
   useTiendaLegal,
   type TiendaLegalDocKey,
@@ -110,7 +112,7 @@ export function SiteFooter() {
               </a>
               <a
                 className="contact-line"
-                href="https://wa.me/34644577798"
+                href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -126,7 +128,7 @@ export function SiteFooter() {
                 >
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                 </svg>
-                <span className="contact-text">644 577 798</span>
+                <span className="contact-text">WhatsApp · reserva al momento</span>
               </a>
               <a className="contact-line" href="mailto:hola@maisonvigo.es">
                 <svg
