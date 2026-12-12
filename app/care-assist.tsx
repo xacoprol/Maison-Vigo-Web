@@ -742,6 +742,28 @@ export function CareAssist() {
         aria-labelledby={titleId}
         aria-hidden={!open}
       >
+        <a
+          href={whatsappUrl()}
+          className="care-assist-wa-card"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setOpen(false)}
+        >
+          <span className="care-assist-wa-card-avatar" aria-hidden={true}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/xena.webp" alt="" width={56} height={56} />
+            <span className="care-assist-wa-card-badge">
+              <WhatsAppGlyph />
+            </span>
+          </span>
+          <span className="care-assist-wa-card-copy">
+            <strong>Reserva por WhatsApp</strong>
+            <span>
+              Xena, nuestra asistente, te busca hueco y te manda el enlace
+              de la señal al momento. A cualquier hora.
+            </span>
+          </span>
+        </a>
         <header className="care-assist-header">
           <div
             ref={grabberRef}
@@ -781,28 +803,6 @@ export function CareAssist() {
           </button>
         </header>
 
-        <a
-          href={whatsappUrl()}
-          className="care-assist-wa-card"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setOpen(false)}
-        >
-          <span className="care-assist-wa-card-avatar" aria-hidden={true}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/xena.webp" alt="" width={56} height={56} />
-            <span className="care-assist-wa-card-badge">
-              <WhatsAppGlyph />
-            </span>
-          </span>
-          <span className="care-assist-wa-card-copy">
-            <strong>Reserva por WhatsApp</strong>
-            <span>
-              Xena, nuestra asistente, te busca hueco y te manda el enlace
-              de la señal al momento. A cualquier hora.
-            </span>
-          </span>
-        </a>
 
         <div ref={listRef} className="care-assist-messages">
           {messages.map((message) => (
