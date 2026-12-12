@@ -655,9 +655,14 @@ export function CareAssist() {
               rel="noopener noreferrer"
               onClick={dismissNudge}
             >
-              <span className="care-assist-nudge-icon" aria-hidden={true}>
-                <WhatsAppGlyph />
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="care-assist-nudge-avatar"
+                src="/xena.webp"
+                alt=""
+                width={30}
+                height={30}
+              />
               ¿Reservamos por WhatsApp? 🐾
             </a>
             <button
@@ -702,18 +707,21 @@ export function CareAssist() {
             <svg
               className="care-assist-fab-icon"
               viewBox="0 0 32 32"
-              width="24"
-              height="24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              width="34"
+              height="34"
               aria-hidden={true}
             >
-              {/* Bocadillo con destello: orientación IA (no es WhatsApp). */}
-              <path d="M6 9.5A4.5 4.5 0 0 1 10.5 5h11A4.5 4.5 0 0 1 26 9.5v7a4.5 4.5 0 0 1-4.5 4.5H14l-5.5 5v-5.2A4.5 4.5 0 0 1 6 16.5Z" />
-              <path d="M16 8.6l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z" fill="currentColor" stroke="none" />
+              {/* Bocadillo macizo con destellos: orientación IA (no es WhatsApp). */}
+              <path
+                fill="currentColor"
+                stroke="none"
+                d="M3 9.2A6.2 6.2 0 0 1 9.2 3h13.6A6.2 6.2 0 0 1 29 9.2v8.6a6.2 6.2 0 0 1-6.2 6.2H14.6l-6.4 5.1c-.7.55-1.7.05-1.7-.83V23.7A6.2 6.2 0 0 1 3 17.8Z"
+              />
+              <path
+                fill="var(--gold)"
+                stroke="none"
+                d="M15.2 7.6l1.25 3.55 3.55 1.25-3.55 1.25-1.25 3.55-1.25-3.55-3.55-1.25 3.55-1.25ZM21.6 14.8l.62 1.78 1.78.62-1.78.62-.62 1.78-.62-1.78-1.78-.62 1.78-.62Z"
+              />
             </svg>
           )}
         </button>
@@ -780,8 +788,12 @@ export function CareAssist() {
           rel="noopener noreferrer"
           onClick={() => setOpen(false)}
         >
-          <span className="care-assist-wa-card-icon" aria-hidden={true}>
-            <WhatsAppGlyph />
+          <span className="care-assist-wa-card-avatar" aria-hidden={true}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/xena.webp" alt="" width={56} height={56} />
+            <span className="care-assist-wa-card-badge">
+              <WhatsAppGlyph />
+            </span>
           </span>
           <span className="care-assist-wa-card-copy">
             <strong>Reserva por WhatsApp</strong>
