@@ -1,6 +1,6 @@
 /* Dock flotante: burbuja que abre la orientación. */
 .care-assist-dock {
-  --care-assist-fab-size: 62px;
+  --care-assist-fab-size: 72px;
   position: fixed;
   right: calc(var(--nav-pad-x) + 4px);
   bottom: calc(var(--nav-pad-x) + 4px);
@@ -51,6 +51,11 @@
 
 .care-assist-fab-icon {
   display: block;
+}
+
+.care-assist-fab-icon--bubble {
+  width: 44px;
+  height: 44px;
 }
 
 .care-assist-backdrop {
@@ -496,7 +501,7 @@ body.reserva-open .care-assist-dock {
 
 @media (max-width: 900px) {
   .care-assist-dock {
-    --care-assist-fab-size: 50px;
+    --care-assist-fab-size: 62px;
     right: max(10px, env(safe-area-inset-right, 0px));
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     opacity: 0;
@@ -519,6 +524,11 @@ body.reserva-open .care-assist-dock {
   .care-assist-fab-icon {
     width: 22px;
     height: 22px;
+  }
+
+  .care-assist-fab-icon.care-assist-fab-icon--bubble {
+    width: 38px;
+    height: 38px;
   }
 
   .care-assist-form {
@@ -628,7 +638,7 @@ body.reserva-open .care-assist-dock {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 4px 6px 14px;
+  padding: 2px 4px 2px 4px;
   color: #f4ede3;
   font-size: 13px;
   letter-spacing: 0.02em;
@@ -640,9 +650,11 @@ body.reserva-open .care-assist-dock {
   color: var(--gold-lt);
 }
 
-.care-assist-nudge-icon {
-  display: inline-grid;
-  color: var(--gold-lt);
+.care-assist-nudge-avatar {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
 }
 
 .care-assist-nudge-close {
@@ -665,7 +677,7 @@ body.reserva-open .care-assist-dock {
 .care-assist-wa-card {
   display: flex;
   flex: 0 0 auto;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   margin: 12px 18px 0;
   padding: 12px 14px;
@@ -684,15 +696,37 @@ body.reserva-open .care-assist-dock {
   background: rgba(212, 175, 122, 0.14);
 }
 
-.care-assist-wa-card-icon {
-  display: inline-grid;
-  place-items: center;
+.care-assist-wa-card-avatar {
+  position: relative;
   flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
+  width: 56px;
+  height: 56px;
+}
+
+.care-assist-wa-card-avatar img {
+  display: block;
+  width: 56px;
+  height: 56px;
   border-radius: 999px;
+}
+
+.care-assist-wa-card-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid #0e0c0a;
   background: var(--gold);
   color: #fff;
+}
+
+.care-assist-wa-card-badge svg {
+  width: 12px;
+  height: 12px;
 }
 
 .care-assist-wa-card-copy {
